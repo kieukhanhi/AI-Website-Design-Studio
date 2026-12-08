@@ -35,3 +35,186 @@ h1,h2,h3,h4{letter-spacing:0;line-height:1.4}
 @media(max-width:900px){.brand-slide img{aspect-ratio:1440/636}}
 @media(max-width:620px){.brand-slide img{aspect-ratio:1440/636}}
 @media(prefers-reduced-motion:reduce){.brand-track{transition:none!important}}
+
+
+/* TATRA Demo V1: customer presentation layout refinements (2026-12-08).
+   Keep source-brand images and locally packaged source fonts unchanged. */
+:root{--navy:#103f7b;--ink:#143c6e;--green:#35ab4c;--green-dark:#168a36;--line:#e4edf4;--container:1200px}
+body{background:#fff;color:var(--ink)}
+.site-header{top:0;background:#fff;box-shadow:0 4px 20px rgba(18,57,104,.06);border-bottom:1px solid #e9f1f6}
+.header-inner{min-height:72px;gap:clamp(12px,1.7vw,26px)}
+.brand{width:130px;flex:0 0 130px}
+.brand img{width:120px;height:56px;object-fit:contain;object-position:left center}
+.nav{height:72px;gap:clamp(12px,1.3vw,20px)}
+.nav-link{height:72px;font-size:12.5px;padding:0;color:#193c64;white-space:nowrap}
+.nav-link:hover,.nav-link.active{color:#228b39!important}
+.nav-link::before,.nav-link::after{display:none!important;content:none!important}
+.nav-toggle{gap:6px}
+.nav-group{align-self:stretch;display:flex;align-items:center}
+.nav-dropdown{top:calc(100% - 1px);border-radius:12px;border-color:#e5edf3;box-shadow:0 16px 34px rgba(24,70,108,.1)}
+.header-actions{gap:8px;flex:0 0 auto}
+.header-search{display:flex;align-items:center;gap:5px;flex:0 1 238px;min-width:164px;height:38px;border:1px solid #e4e9f1;border-radius:30px;background:#f8fbfd;padding:0 8px 0 15px;transition:border-color .2s ease,box-shadow .2s ease}
+.header-search:focus-within{border-color:#83bcd9;box-shadow:0 0 0 3px rgba(42,154,191,.11)}
+.header-search input{min-width:0;flex:1;border:0;background:transparent;outline:0;font:400 12px "TATRA Roboto",Arial,sans-serif;color:#183f6c}
+.header-search input::placeholder{color:#91a3b4}
+.header-search button{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border:0;background:transparent;color:#124f88;border-radius:50%;padding:5px;transition:background .18s}
+.header-search button:hover{background:#eaf4fa}
+.header-search svg{width:18px;height:18px}
+.locale-indicator{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;font-weight:700;color:#1c426a}
+.locale-indicator span{font-size:17px;line-height:1}
+#search-open{display:none}
+.search-panel{top:72px}
+.brand-slideshow{background:#f2fbff}
+.brand-slider{border-radius:0}
+.brand-slide img{object-fit:contain;width:100%;height:auto}
+.brand-dots{position:absolute;z-index:3;left:max(4%,calc((100% - 1200px)/2));bottom:clamp(12px,2vw,30px);display:flex;align-items:center;gap:8px;padding:7px 0}
+.brand-dot{width:7px;height:7px;padding:0;border:0;border-radius:999px;background:#fff;opacity:.74;box-shadow:0 1px 5px rgba(8,48,86,.28);transition:width .2s ease,opacity .2s ease,background .2s ease;cursor:pointer}
+.brand-dot:hover{opacity:1}
+.brand-dot[aria-current=true]{width:26px;background:#35a747;opacity:1}
+.brand-dot:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.categories{padding:20px 0 38px;background:linear-gradient(180deg,#f5fcff 0,#fff 100%)}
+.category-strip{border-radius:22px;border:1px solid #edf4f7;background:linear-gradient(105deg,#f6fbff,#f7fcf8);padding:15px 12px;box-shadow:0 8px 28px rgba(36,92,123,.055)}
+.category-item{padding:10px 18px;font-size:13px;color:#174778;transition:color .2s,transform .2s;min-height:65px}
+.category-item:hover{color:#178a38;transform:translateY(-2px)}
+.category-icon,.category-icon.green{border-radius:50%;width:52px;height:52px;flex-basis:52px}
+.category-icon{background:linear-gradient(135deg,#52c6ed,#2e95dc);color:#fff}
+.category-icon.green{background:linear-gradient(135deg,#8bd96f,#30b555);color:#fff}
+.category-icon svg{width:25px;height:25px}
+.featured-section{padding:32px 0 72px}
+.featured-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:25px}
+.lined-title{display:flex;align-items:center;gap:12px;margin:0;color:#103e7b;font:800 clamp(22px,2.4vw,30px)/1.25 "TATRA Roboto",Arial,sans-serif}
+.lined-title:before{content:"";display:block;flex:0 0 22px;width:22px;height:4px;background:#6dc34c;border-radius:9px}
+.featured-actions{display:flex;align-items:center;gap:10px}
+.featured-all{margin-right:7px;color:#20527c;font-size:12px;font-weight:700;white-space:nowrap}
+.featured-all:hover{color:#188a38}
+.featured-arrow{display:grid;place-items:center;width:36px;height:36px;padding:0;background:white;border:1px solid #e5edf5;border-radius:50%;box-shadow:0 3px 12px rgba(27,73,121,.06);color:#194c7b;font-size:25px;line-height:1;transition:background .2s,color .2s,transform .2s}
+.featured-arrow:hover{background:#eaf8ef;color:#148332;transform:translateY(-1px)}
+.featured-track{display:flex;gap:21px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 3px 15px}
+.featured-track::-webkit-scrollbar{display:none}
+.featured-card{flex:0 0 calc((100% - 63px)/4);min-width:0;scroll-snap-align:start;border:1px solid #edf1f7;border-radius:19px;box-shadow:0 8px 24px rgba(13,62,117,.07);background:#fff}
+.featured-card .product-image{margin:12px 12px 0;border-radius:13px;aspect-ratio:1.05;background:#f9fbff}
+.featured-card .product-image img{object-fit:cover}
+.featured-card .product-info{padding:14px 12px 19px}
+.featured-card .product-info h3{min-height:0;margin:3px 0 2px;color:#0c3875;font-size:18px;font-weight:800;letter-spacing:0}
+.featured-card .product-info p{color:#294864;font-size:13px;min-height:35px;margin:0 0 12px;line-height:1.5}
+.featured-card .button-small{min-height:34px;padding:7px 14px;font-size:12px;color:#235478;background:#fafdff;border:1px solid #d4e4ef}
+.featured-card .button-small:hover{background:#eaf8f0;border-color:#c0dfc6;color:#168c37}
+.about-section{padding:66px 0;background:radial-gradient(circle at 100% 42%,#d9f5f8 0,transparent 35%),linear-gradient(115deg,#f3f9ff,#f9fcff 62%,#eaf9f7)}
+.about-grid{grid-template-columns:1.02fr .98fr;gap:6%;align-items:center}
+.about-visual{aspect-ratio:1.31;border-radius:32px;min-height:0;padding:0;background:#e6f8ff;box-shadow:0 16px 32px rgba(47,112,157,.1);overflow:hidden}
+.about-visual:before{display:none}
+.about-visual img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 8%;border-radius:0;box-shadow:none}
+.about-floating{left:20px;bottom:19px;padding:12px 17px;border-radius:14px;background:rgba(255,255,255,.92);color:#20476b;font-size:12px;font-weight:650}
+.about-floating strong{color:#0d4387;font-size:20px}
+.about-content .eyebrow{font-size:13px;letter-spacing:0;text-transform:none;color:#1a7d48;font-weight:800}
+.about-content .eyebrow:before{width:22px;height:4px}
+.about-content h2{font:800 clamp(27px,3vw,38px)/1.22 "TATRA Roboto",Arial,sans-serif;letter-spacing:-.025em;color:#103d7a;margin:14px 0 18px}
+.about-content p{font-size:14px;line-height:1.78;color:#36536c;margin:0 0 15px}
+.about-content .button{margin-top:8px}
+.stats{padding:34px 0 43px}
+.stats-grid{padding:23px 15px;border-radius:23px;background:linear-gradient(115deg,#effaf5,#f0faff);box-shadow:0 5px 17px rgba(37,100,97,.025)}
+.stat{min-height:115px;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:1px;padding:12px 22px}
+.stat-icon{width:36px;height:34px;margin-bottom:8px;display:grid;place-items:center;color:#31a351}
+.stat-icon svg{width:33px;height:33px}
+.stat span{font-size:14px;line-height:1.35;font-weight:500;color:#23435e}
+.stat strong{display:inline;font-size:18px;line-height:1.3;font-weight:800;color:#0c4079;margin:0}
+.stat span strong{font-size:18px}
+.news-section{padding:38px 0 110px}
+.news-section .section-header{margin-bottom:28px}
+.news-section .section-header .eyebrow{display:none}
+.news-section .section-header h2{font:800 clamp(22px,2.4vw,30px)/1.3 "TATRA Roboto",Arial,sans-serif;display:flex;align-items:center;gap:12px;color:#0a3c78;margin:0}
+.news-section .section-header h2:before{content:"";width:22px;height:4px;flex:none;border-radius:5px;background:#68bd46}
+.news-section .section-kicker{display:none}
+.news-grid{gap:22px}
+.news-card{border:1px solid #ecf1f5;border-radius:18px;box-shadow:0 9px 23px rgba(22,70,103,.045)}
+.news-cover{aspect-ratio:1.72;object-fit:cover;border-radius:16px}
+.news-body{display:flex;flex-direction:column;gap:9px;padding:14px 13px 17px}
+.news-section .news-body h3{order:0;color:#0f3766;font-size:15px;line-height:1.5;font-weight:700;margin:0;min-height:45px}
+.news-section .news-date{order:1;color:#698092;font-size:12px}
+.news-section .news-body p,.news-section .news-body .more{display:none}
+.footer{background:linear-gradient(110deg,#0758a7,#084887 85%);color:#e6f2ff}
+.footer-wave{position:absolute;left:0;top:-75px;width:100%;height:76px;background:transparent;display:block;pointer-events:none}
+.footer-top{grid-template-columns:2.05fr 1fr 1.2fr 1fr .85fr;gap:clamp(15px,2.4vw,35px);padding:58px 0 53px}
+.footer-company img{width:156px;height:61px}
+.footer-col h3{font-size:13px;line-height:1.4;font-weight:800;margin:14px 0 18px}
+.footer-col a{font-size:12px;line-height:1.5;margin:0 0 12px}
+.footer-bottom{border-color:rgba(255,255,255,.3);padding:22px 0 29px}
+@media(max-width:1120px){
+ .header-inner{gap:12px}
+ .brand{width:114px;flex-basis:114px}
+ .brand img{width:110px}
+ .nav{gap:12px}
+ .nav-link{font-size:12px}
+ .header-search{flex-basis:185px}
+ .footer-top{gap:15px}
+}
+@media(max-width:1000px){
+ .header-search{display:none}
+ #search-open{display:grid}
+ .header-inner{gap:16px}
+}
+@media(max-width:900px){
+ .header-inner{min-height:68px}
+ .brand{width:118px;flex-basis:118px}
+ .brand img{height:51px;width:115px}
+ .nav{height:auto;top:68px}
+ .nav-link{height:auto;min-height:44px;font-size:14px;padding:11px 8px}
+ .nav-group{display:block}
+ .header-actions{margin-left:auto}
+ .search-panel{top:68px}
+ .featured-card{flex-basis:calc((100% - 21px)/2)}
+ .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+ .footer-company{grid-column:1/-1}
+ .about-grid{gap:4%}
+ .about-visual{min-height:290px;aspect-ratio:1.08}
+ .about-content h2{font-size:29px}
+}
+@media(max-width:620px){
+ .site-header{position:sticky;top:0}
+ .header-inner{min-height:66px;gap:8px}
+ .brand img{height:49px;width:108px}
+ .nav{top:66px}
+ .locale-indicator{font-size:11px}
+ .locale-indicator span{font-size:14px}
+ .search-panel{top:66px}
+ .brand-dots{bottom:7px;left:18px;gap:5px}
+ .brand-dot{width:5px;height:5px}
+ .brand-dot[aria-current=true]{width:17px}
+ .categories{padding:13px 0 30px}
+ .category-strip{grid-template-columns:repeat(2,minmax(0,1fr));padding:9px 5px}
+ .category-item{font-size:12px;gap:10px;padding:13px 8px}
+ .category-icon,.category-icon.green{width:42px;height:42px;flex-basis:42px}
+ .featured-section{padding:25px 0 57px}
+ .featured-heading{align-items:flex-start;gap:12px;margin-bottom:18px}
+ .lined-title{font-size:21px;gap:8px}
+ .lined-title:before{flex-basis:16px;width:16px}
+ .featured-all{display:none}
+ .featured-actions{gap:6px}
+ .featured-arrow{width:30px;height:30px;font-size:19px}
+ .featured-track{gap:12px}
+ .featured-card{flex-basis:calc((100% - 12px)/2);border-radius:14px}
+ .featured-card .product-image{margin:7px 7px 0}
+ .featured-card .product-info{padding:12px 6px 16px}
+ .featured-card .product-info h3{font-size:15px}
+ .featured-card .product-info p{font-size:11px;min-height:33px}
+ .featured-card .button-small{font-size:10px;padding:7px 10px}
+ .about-section{padding:48px 0}
+ .about-grid{grid-template-columns:1fr;gap:26px}
+ .about-visual{min-height:0;aspect-ratio:1.31;border-radius:26px}
+ .about-content h2{font-size:27px}
+ .about-content p{font-size:13px}
+ .stats{padding:26px 0 34px}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+ .stat{min-height:132px;padding:16px 8px}
+ .stat span{font-size:12px}
+ .stat strong,.stat span strong{font-size:16px}
+ .news-section{padding:33px 0 89px}
+ .news-section .section-header h2{font-size:24px}
+ .news-body{padding:15px}
+ .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:39px 0}
+ .footer-company{grid-column:1/-1}
+ .footer-bottom{gap:12px}
+ .footer-bottom>div{display:flex;flex-wrap:wrap;gap:14px}
+ .footer-wave{height:47px;top:-46px}
+}
+@media(prefers-reduced-motion:reduce){.brand-dot,.featured-arrow,.featured-track{scroll-behavior:auto;transition:none!important}}

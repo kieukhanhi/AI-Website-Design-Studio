@@ -1,41 +1,44 @@
 # TATRA — Demo V1
 
-Bản giới thiệu giao diện responsive, HTML/CSS/JavaScript thuần, dành cho trình bày khách hàng.
+Website demo tĩnh được thiết kế để trình bày khách hàng, dựa trên dữ liệu TATRA trong repository nguồn tại commit `a2fdbd67544bbb6cb1e3ca3bb415af69512d1794`.
 
-## Dữ liệu và phạm vi
-- Đọc từ repository `kieukhanhi/Website-UI-Cloner`, commit `a2fdbd67544bbb6cb1e3ca3bb415af69512d1794`, thư mục `customers/tatra/`.
-- Không chỉnh sửa repository nguồn.
-- Thư mục đích duy nhất: `customers/tatra/demo-v1/`.
-- 33 ảnh WebP **nhị phân gốc** trong `assets/images/`, Git blob SHA trùng tệp nguồn.
-- Trang chủ, giới thiệu, danh mục 22 sản phẩm thuộc 5 nhóm, bài viết, 6 chính sách, liên hệ.
-- Không tải thư viện JavaScript bên ngoài, không hotlink ảnh. Dữ liệu chính sách trong `source-content.js`.
+## Giao diện
 
-## Xem demo
-Chạy web server tĩnh trong thư mục `demo-v1`; ví dụ:
+- Giao diện responsive desktop, tablet, mobile; HTML/CSS/JavaScript thuần, không dùng framework.
+- Bố cục tham khảo ảnh mẫu: header trắng gọn, nhóm danh mục, sản phẩm nổi bật dạng thẻ có thể cuộn, phần giới thiệu, 4 số liệu, tin tức và footer 5 cột.
+- Slider giữ nguyên 3 banner TATRA từ snapshot nguồn, hiển thị đầy đủ không phủ mờ và không chỉnh sửa nội dung bên trong ảnh. Tự chuyển, vuốt ngang, điều hướng bằng phím và nút chấm.
+- Phần giới thiệu sử dụng hình ghép sản phẩm TATRA gốc, thay cho ảnh tòa nhà minh họa không có trong dữ liệu nguồn.
+- Font Roboto và Yeseva One lấy từ nguồn, đã sao chép 4 tệp WOFF2 vào local.
+- 34 ảnh WebP nhị phân được lưu trong `assets/images/`, bao gồm 33 ảnh ban đầu và `tatra-brand-products.webp`; không hotlink ảnh.
+- Danh sách 22 sản phẩm trong 5 nhóm, xem nhanh sản phẩm, tìm kiếm sản phẩm nội bộ, 5 bài viết lưu trữ, 6 chính sách và form liên hệ mailto.
+
+## Chạy thử cục bộ
+
+Trong `customers/tatra/demo-v1/`:
+
 ```sh
 python3 -m http.server 8000
 ```
-Sau đó mở `http://localhost:8000`. Có thể triển khai trên GitHub Pages hoặc hosting tĩnh, giữ nguyên cấu trúc thư mục.
 
-## Kiểm thử
-1. **Quyền ghi:** quyền `push` của repo đích được xác nhận trước khi tạo bản demo; repo đích ban đầu trống, không có bản demo cần bảo toàn.
-2. **Kiểm tra tệp thực tế trên GitHub:** 37 tệp (4 mã/nội dung + 33 ảnh); không có file ngoài `customers/tatra/demo-v1/`; không có tài nguyên HTML/JS nào bị thiếu theo đường dẫn; tất cả 33 ảnh có cùng SHA blob với nguồn.
-3. **Trình duyệt Chromium (QA cục bộ):** đã chạy 24 lượt kiểm tra (8 route × 3 viewport: 1440×900, 820×1180, 390×844). Không phát hiện tràn ngang, JavaScript exception hoặc ảnh lỗi sau khi chờ image decode. Kiểm tra thao tác chuyển slide, mở/đóng modal sản phẩm, mở tìm kiếm và menu mobile/tablet đều đạt.
-4. **Giới hạn của QA trình duyệt:** môi trường không cho Chromium truy cập localhost/file URL. Các bài kiểm tra thực hiện bằng `page.set_content` và **ảnh placeholder nội bộ chỉ phục vụ QA**, không phải bằng file ảnh gốc được triển khai. Không được tuyên bố đã kiểm thử trực quan bản triển khai trên hosting thật.
+Mở `http://localhost:8000/`. Có thể mở trực tiếp với hosting tĩnh hoặc GitHub Pages.
 
-## Các giới hạn cần lưu ý
-- Đây là **demo giao diện tĩnh**: không có backend đặt hàng, thanh toán, người dùng, tìm kiếm server hoặc API gửi liên hệ.
-- Biểu mẫu liên hệ chỉ soạn email bằng `mailto:` và cần phần mềm email của người xem.
-- Sản phẩm có các thẻ và xem nhanh; chưa tái tạo đầy đủ mô tả chi tiết và thông số cho từng sản phẩm của website nguồn. Danh mục thực phẩm BVSK không có sản phẩm trong bản nguồn đã lưu.
-- Chỉ đưa các bài viết tiêu biểu, không tái tạo tất cả nội dung bài viết lịch sử. Sáu trang chính sách được trích văn bản từ bản lưu, cần xác nhận lại trước khi dùng trong giao dịch thật.
-- Thông tin y tế và liên hệ phản ánh dữ liệu tại snapshot nguồn, không phải xác nhận hiện hành.
-- Mọi hình ảnh thương hiệu đều sao chép từ bản lưu TATRA; quyền sở hữu vẫn thuộc các chủ thể liên quan. Cần xác nhận quyền sử dụng khi xuất bản công khai.
+## Nguồn và phạm vi an toàn
 
-## Cấu trúc
-- `index.html` — giao diện HTML và điều hướng.
-- `styles.css` — hệ thiết kế responsive.
-- `app.js` — dữ liệu sản phẩm/bài viết, lọc, tìm kiếm, slider, modal, menu.
-- `source-content.js` — nội dung các chính sách đã lưu.
-- `assets/images/*.webp` — ảnh được sao chép nhị phân, dùng đường dẫn tương đối.
+- Đã đối chiếu Git blob SHA của `tatra-brand-products.webp` với file gốc từ repository nguồn.
+- Thay đổi giao diện thuộc `customers/tatra/demo-v1/`; workflow riêng `.github/workflows/deploy-tatra-demo.yml` chỉ kiểm tra và xuất bản thư mục này.
+- Không sửa `kieukhanhi/Website-UI-Cloner` hoặc dữ liệu khách hàng khác.
+- Giao diện nhằm **tiệm cận 80–85% bố cục/phong cách của ảnh mẫu**, không phải cam kết tương đồng pixel 1:1: banner và nội dung gốc TATRA phải được ưu tiên hơn các hình ảnh/khẳng định minh họa.
+- Bản demo không có backend thanh toán, đặt hàng, đăng nhập hay xử lý gửi form. Liên hệ mở ứng dụng email.
+- Các bài viết, chính sách và thông tin liên hệ phản ánh snapshot nguồn. Cần xác minh tính hiệu lực khi công bố chính thức.
+- Ảnh và font gốc được sao chép cho bản demo; quyền sử dụng và thương hiệu vẫn thuộc chủ thể sở hữu.
+- Thống kê kiểm thử ở các commit trước không được xem là kết quả kiểm thử cho commit hiện tại. Kiểm tra thực tế dựa trên kết quả workflow và các bước QA được báo riêng khi triển khai.
 
-Đây là bản demo trình bày, không phải website chính thức của TATRA.
+## Cấu trúc chính
+
+- `index.html` — header, tìm kiếm, điều hướng, footer, chính sách CSP
+- `app.js` — slider, sản phẩm, tin tức, chính sách, nội dung các trang và tương tác
+- `styles.css` — thiết kế responsive, font, thành phần
+- `source-content.js` — văn bản chính sách nguồn
+- `assets/images/`, `assets/fonts/` — tài nguyên địa phương
+
+Đây là bản demo trình bày, không phải website thương mại chính thức của TATRA.
